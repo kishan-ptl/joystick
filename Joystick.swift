@@ -1445,18 +1445,7 @@ final class Store: ObservableObject {
     }
 
     nonisolated static func fetchFocusedSurfaceId() -> String? {
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
-        p.arguments = ["-e", "tell application \"Ghostty\" to get id of focused terminal of selected tab of front window"]
-        let pipe = Pipe()
-        p.standardOutput = pipe
-        p.standardError = Pipe()
-        guard (try? p.run()) != nil else { return nil }
-        p.waitUntilExit()
-        guard p.terminationStatus == 0,
-              let data = try? pipe.fileHandleForReading.readToEnd(),
-              let out = String(data: data, encoding: .utf8) else { return nil }
-        return out.trimmingCharacters(in: .whitespacesAndNewlines)
+        GhosttyScript.run(GhosttyScript.focusedSurface)
     }
 
     private func persistSeen() {
@@ -1473,17 +1462,7 @@ final class Store: ObservableObject {
     }
 
     nonisolated static func fetchLiveSurfaceIds() -> Set<String>? {
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
-        p.arguments = ["-e", "tell application \"Ghostty\" to get id of every terminal of every window"]
-        let pipe = Pipe()
-        p.standardOutput = pipe
-        p.standardError = Pipe()
-        guard (try? p.run()) != nil else { return nil }
-        p.waitUntilExit()
-        guard p.terminationStatus == 0,
-              let data = try? pipe.fileHandleForReading.readToEnd(),
-              let out = String(data: data, encoding: .utf8) else { return nil }
+        guard let out = GhosttyScript.run(GhosttyScript.liveSurfaces) else { return nil }
         let ids = out.trimmingCharacters(in: .whitespacesAndNewlines)
             .split(separator: ",")
             .map { $0.trimmingCharacters(in: .whitespaces) }

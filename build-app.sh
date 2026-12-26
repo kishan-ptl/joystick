@@ -16,6 +16,6 @@ cp "$DIR/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 cp "$DIR"/install.sh "$DIR"/joystick.zsh "$DIR"/claude-hook.sh "$DIR"/codex-hook.sh \
    "$DIR"/joystick-redact.zsh "$DIR"/joystick-focus.sh "$DIR"/joystick-send.sh "$APP/Contents/Resources/"
 chmod +x "$APP/Contents/Resources/"*.sh
-swiftc -O -swift-version 5 -parse-as-library "$DIR/EventLog.swift" "$DIR/Joystick.swift" -o "$APP/Contents/MacOS/Joystick"
+swiftc -O -swift-version 5 -parse-as-library "$DIR/EventLog.swift" "$DIR/GhosttyScript.swift" "$DIR/Joystick.swift" -o "$APP/Contents/MacOS/Joystick"
 codesign -s - --force "$APP"
 echo "Built $APP"
